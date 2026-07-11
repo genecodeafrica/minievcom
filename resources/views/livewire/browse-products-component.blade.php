@@ -18,7 +18,9 @@
         @forelse ($products as $product)
             <div class="col-lg-4">
                 <div class="product_card h-100 d-flex flex-column">
-                    <img class="product_img" src="{{ $product->image ? asset('storage/' . $product->image) : asset('theme_asset/home/img/shoe.png') }}" alt="{{ $product->title }}">
+                    @if ($product->image && \Illuminate\Support\Facades\Storage::disk('public')->exists($product->image))
+                        <img class="product_img" src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->title }}">
+                    @endif
                     <div class="pc_content mt-auto">
                         <h2>{{ $product->title }}</h2>
                         <p class="pcc_in">In <a href="{{ $product->category ? route('category.show', $product->category->id) : '#' }}">{{ $product->category->name ?? 'General' }}</a></p>

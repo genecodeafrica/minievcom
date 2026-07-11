@@ -25,7 +25,6 @@
                             <li><a href="{{ route('register') }}">Register</a></li>
                         @else
                             <li><a href="{{ route('cart') }}">Cart</a></li>
-                            <li><a href="{{ route('dashboard') }}">Dashboard</a></li>
                             <li>
                                 <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Logout</a>
                             </li>

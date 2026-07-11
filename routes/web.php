@@ -11,9 +11,7 @@ use App\Http\Controllers\CategoryController;
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified', 'rolemanager:customer'])->name('dashboard');
+// Customer dashboard removed. Route intentionally deleted.
 
 // Vendor dashboard route (for users with vendor role)
 Route::get('/vendor', function () {

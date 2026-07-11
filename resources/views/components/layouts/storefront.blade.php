@@ -48,7 +48,6 @@
                     </div>
                     @auth
                         <a href="{{ route('cart') }}">Cart</a>
-                        <a href="{{ route('dashboard') }}">Dashboard</a>
                         <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Logout</a>
                     @else
                         <a href="{{ route('login') }}">Login</a>

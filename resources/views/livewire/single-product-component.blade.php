@@ -1,7 +1,9 @@
 <div class="container py-5">
     <div class="row align-items-center">
         <div class="col-md-6">
-            <img src="{{ $product->image ? asset('storage/' . $product->image) : asset('theme_asset/home/img/shoe.png') }}" alt="{{ $product->title }}" class="img-fluid rounded-4">
+            @if ($product->image && \Illuminate\Support\Facades\Storage::disk('public')->exists($product->image))
+                <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->title }}" class="img-fluid rounded-4">
+            @endif
         </div>
         <div class="col-md-6">
             <h1 class="fw-bold mb-3">{{ $product->title }}</h1>
